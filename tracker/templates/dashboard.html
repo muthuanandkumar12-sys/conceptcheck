@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="navbar">
+<h2>ConceptCheck</h2>
+<div>
+<a href="/add-student/">Add Student</a>
+<a href="/add-topic/">Add Topic</a>
+<a href="/add-score/">Add Marks</a>
+<a href="/logout/">Logout</a>
+</div>
+</div>
+
+<div class="container">
+<div class="card-container">
+
+{% for student in students %}
+<div class="student-card">
+<h3>{{ student.name }}</h3>
+
+{% for score in student.score_set.all %}
+<p>{{ score.topic.name }} – {{ score.marks }}%</p>
+
+<div class="bar">
+<div class="fill
+{% if score.marks < 40 %}weak
+{% elif score.marks < 70 %}average
+{% else %}good{% endif %}"
+style="width: {{ score.marks }}%;">
+{{ score.marks }}
+</div>
+</div>
+
+{% endfor %}
+</div>
+{% endfor %}
+
+</div>
+</div>
+
+</body>
+</html>

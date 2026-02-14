@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="form-box">
+<h2>Tutor Login</h2>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<button>Login</button>
+</form>
+</div>
+
+</body>
+</html>
